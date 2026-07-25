@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinuca Match - Mesas Disponíveis</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="/index.html" class="logo">
+                <i class="fas fa-circle-nodes"></i>
+                SinucaMatch
+            </a>
+            <ul class="nav-links">
+                <li><a href="/index.html">Início</a></li>
+                <li class="auth-only"><a href="/dashboard.html" class="active">Mesas</a></li>
+                <li class="bar-only"><a href="/new-table.html">Criar Mesa</a></li>
+                <li class="auth-only"><a href="/profile.html">Perfil</a></li>
+                <li class="guest-only"><a href="/login.html">Entrar</a></li>
+                <li class="guest-only"><a href="/register.html" class="btn btn-primary btn-sm">Começar Agora</a></li>
+                <li class="auth-only"><button id="nav-logout-btn" class="btn btn-outline btn-sm nav-logout-btn">Sair</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <!-- <div class="mobile-nav">
+        <a href="/index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="/dashboard.html" class="mobile-nav-item auth-only active">
+            <i class="fas fa-table-cells"></i>
+            <span>Mesas</span>
+        </a>
+        <a href="/profile.html" class="mobile-nav-item auth-only">
+            <i class="fas fa-user-circle"></i>
+            <span>Perfil</span>
+        </a>
+        <a href="/new-table.html" class="mobile-nav-item bar-only">
+            <i class="fas fa-plus-circle"></i>
+            <span>Nova Mesa</span>
+        </a>
+        <a href="/login.html" class="mobile-nav-item guest-only">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Entrar</span>
+        </a>
+    </div> -->
+
+    <!-- Main Container -->
+    <main class="container">
+        <header class="dashboard-header">
+            <div>
+                <span class="dashboard-tag">Painel de Controle</span>
+                <h1 id="welcome-message">Olá</h1>
+                <p id="welcome-subtitle"></p>
+            </div>
+            <!-- Botão exibido apenas para bares -->
+            <a href="/new-table.html" class="btn btn-primary bar-only" id="new-table-btn" style="display: none;">
+                <i class="fas fa-plus"></i> Nova Mesa
+            </a>
+        </header>
+
+        <!-- Filtros exibidos apenas para jogadores -->
+        <div class="filters-bar" id="filters-container" style="display: none;">
+            <div class="location-selector-container">
+                <div class="form-group location-field">
+                    <label class="filter-label">Estado</label>
+                    <select id="state-select" class="filter-select">
+                        <option value="">Brasil (Todos)</option>
+                    </select>
+                </div>
+                <div class="form-group location-field">
+                    <label class="filter-label">Cidade</label>
+                    <select id="city-select" class="filter-select" disabled>
+                        <option value="">Todas as Cidades</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group filter-form-group">
+                <label class="filter-label">Nível</label>
+                <select id="filter-level" class="filter-select">
+                    <option value="Todos">Todos os Níveis</option>
+                    <option value="Iniciante">Iniciante</option>
+                    <option value="Intermediário">Intermediário</option>
+                    <option value="Avançado">Avançado</option>
+                    <option value="Profissional">Profissional</option>
+                </select>
+            </div>
+            <div class="form-group filter-form-group">
+                <label class="filter-label">Preço Máximo</label>
+                <input type="number" id="filter-price" placeholder="R$ Máx" class="filter-input">
+            </div>
+            <button class="btn btn-secondary clear-filters-btn" id="clear-filters">
+                <i class="fas fa-filter-circle-xmark"></i> Limpar
+            </button>
+        </div>
+
+        <!-- Conteúdo do Dashboard -->
+        <div class="dashboard-content">
+            <!-- Loading -->
+            <div id="dashboard-loading" class="loading-container">
+                <div class="loading-spinner-wrapper">
+                    <i class="fas fa-circle-notch fa-spin spinner-icon"></i>
+                </div>
+                <h3 class="loading-title">Preparando o campo...</h3>
+                <p class="loading-desc">Estamos buscando as melhores mesas para você.</p>
+            </div>
+
+            <!-- Grid de Mesas -->
+            <div id="table-grid" class="table-grid" style="display: none;"></div>
+
+            <!-- Empty State -->
+            <div id="empty-state" class="empty-state" style="display: none;">
+                <div class="empty-state-icon-wrapper">
+                    <i class="fas fa-table-cells-large empty-state-icon"></i>
+                </div>
+                <h3 class="empty-state-title">Nenhuma mesa por aqui</h3>
+                <p class="empty-state-desc" id="empty-state-text"></p>
+                <div id="empty-state-actions"></div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="/src/scripts/dashboard.js"></script>
+</body>
+</html>

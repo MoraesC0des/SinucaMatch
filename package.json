@@ -1,0 +1,12 @@
+{
+  "name": "sinuca-match",
+  "version": "1.0.0",
+  "description": "Plataforma para conectar jogadores de sinuca e bares.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "npx serve ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

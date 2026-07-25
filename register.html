@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinuca Match - Cadastro</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="/index.html" class="logo">
+                <i class="fas fa-circle-nodes"></i>
+                SinucaMatch
+            </a>
+            <ul class="nav-links">
+                <li><a href="/index.html">Início</a></li>
+                <li class="auth-only"><a href="/dashboard.html">Mesas</a></li>
+                <li class="bar-only"><a href="/new-table.html">Criar Mesa</a></li>
+                <li class="auth-only"><a href="/profile.html">Perfil</a></li>
+                <li class="guest-only"><a href="/login.html">Entrar</a></li>
+                <li class="guest-only"><a href="/register.html" class="active">Começar Agora</a></li>
+                <li class="auth-only"><button id="nav-logout-btn" class="btn btn-outline btn-sm nav-logout-btn">Sair</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <!-- <div class="mobile-nav">
+        <a href="/index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="/dashboard.html" class="mobile-nav-item auth-only">
+            <i class="fas fa-table-cells"></i>
+            <span>Mesas</span>
+        </a>
+        <a href="/profile.html" class="mobile-nav-item auth-only">
+            <i class="fas fa-user-circle"></i>
+            <span>Perfil</span>
+        </a>
+        <a href="/new-table.html" class="mobile-nav-item bar-only">
+            <i class="fas fa-plus-circle"></i>
+            <span>Nova Mesa</span>
+        </a>
+        <a href="/login.html" class="mobile-nav-item guest-only">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Entrar</span>
+        </a>
+    </div> -->
+
+    <!-- Register Container -->
+    <div class="auth-container auth-container-padding">
+        <div class="auth-card auth-card-wide">
+            <div class="auth-header">
+                <a href="/index.html" class="logo auth-logo">
+                    <i class="fas fa-circle-nodes"></i>
+                    SinucaMatch
+                </a>
+                <p class="auth-subtitle">Crie sua conta e entre no jogo.</p>
+            </div>
+
+            <h2 class="auth-title">Cadastro</h2>
+            
+            <div class="role-selector">
+                <button class="btn role-btn role-btn-active" id="select-user">
+                    <i class="fas fa-cue"></i> Jogador
+                </button>
+                <button class="btn role-btn" id="select-bar">
+                    <i class="fas fa-store"></i> Dono de Bar
+                </button>
+            </div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label id="name-label"><i class="fas fa-user"></i> Nome Completo</label>
+                    <input type="text" id="name" required placeholder="Como você quer ser chamado?">
+                </div>
+                
+                <div class="form-row-2col">
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> E-mail</label>
+                        <input type="email" id="email" required placeholder="seu@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-lock"></i> Senha</label>
+                        <input type="password" id="password" required placeholder="Mín. 6 dígitos">
+                    </div>
+                </div>
+
+                <!-- Seletor de Localização (Estados/Cidades) -->
+                <div class="location-selector-container">
+                    <div class="form-group location-field">
+                        <label><i class="fas fa-map"></i> Estado</label>
+                        <select id="state-select" required>
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                    <div class="form-group location-field">
+                        <label><i class="fas fa-location-dot"></i> Cidade</label>
+                        <select id="city-select" required disabled>
+                            <option value="">Selecione...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Campos Dinâmicos (Jogador vs Bar) -->
+                <div class="form-row-1col">
+                    <div class="form-group" id="player-fields">
+                        <label><i class="fas fa-medal"></i> Nível de Jogo</label>
+                        <select id="level">
+                            <option value="Iniciante">Iniciante</option>
+                            <option value="Intermediário">Intermediário</option>
+                            <option value="Avançado">Avançado</option>
+                            <option value="Profissional">Profissional</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="bar-fields" style="display: none;">
+                        <label><i class="fas fa-phone"></i> WhatsApp</label>
+                        <input type="text" id="phone" placeholder="(00) 00000-0000">
+                    </div>
+                </div>
+                
+                <div id="error-container" class="auth-error" style="display: none;">
+                    <i class="fas fa-circle-exclamation"></i> <span id="error-message"></span>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn btn-primary btn-block btn-lg register-submit-btn">
+                    Criar minha Conta
+                </button>
+            </form>
+            
+            <p class="auth-footer">
+                Já tem um lugar na mesa? <br>
+                <a href="/login.html" class="auth-footer-link">Faça login agora</a>
+            </p>
+        </div>
+    </div>
+
+    <script type="module" src="/src/scripts/register.js"></script>
+</body>
+</html>

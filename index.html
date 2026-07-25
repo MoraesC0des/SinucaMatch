@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinuca Match - Conectando Jogadores e Bares</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="/index.html" class="logo">
+                <i class="fas fa-circle-nodes"></i>
+                SinucaMatch
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="/index.html" class="active">Início</a></li>
+                <li class="auth-only"><a href="/dashboard.html">Mesas</a></li>
+                <li class="bar-only"><a href="/new-table.html">Criar Mesa</a></li>
+                <li class="auth-only"><a href="/profile.html">Perfil</a></li>
+                <li class="guest-only"><a href="/login.html">Entrar</a></li>
+                <li class="guest-only"><a href="/register.html" class="btn btn-primary btn-sm">Começar Agora</a></li>
+                <li class="auth-only"><button id="nav-logout-btn" class="btn btn-outline btn-sm nav-logout-btn">Sair</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <!-- <div class="mobile-nav">
+        <a href="/index.html" class="mobile-nav-item active">
+            <i class="fas fa-home mob-none"></i>
+            <span>Início</span>
+        </a>
+        <a href="/dashboard.html" class="mobile-nav-item auth-only">
+            <i class="fas fa-table-cells"></i>
+            <span>Mesas</span>
+        </a>
+        <a href="/profile.html" class="mobile-nav-item auth-only">
+            <i class="fas fa-user-circle mob-none"></i>
+            <span>Perfil</span>
+        </a>
+        <a href="/new-table.html" class="mobile-nav-item bar-only">
+            <i class="fas fa-plus-circle"></i>
+            <span>Nova Mesa</span>
+        </a>
+        <a href="/login.html" class="mobile-nav-item guest-only">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Entrar</span>
+        </a>
+    </div> -->
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>A tacada certa para encontrar sua partida</h1>
+                <p>Conectamos jogadores apaixonados aos melhores bares e mesas de sinuca da região. Jogue, evolua e faça novos amigos.</p>
+                <div class="hero-actions">
+                    <a href="/register.html" class="btn btn-primary btn-lg">Começar a Jogar</a>
+                    <a href="/dashboard.html" class="btn btn-outline btn-lg auth-only">Explorar Mesas</a>
+                    <a href="/login.html" class="btn btn-outline btn-lg guest-only">Explorar Mesas</a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="container features">
+            <div class="feature-card">
+                <i class="fas fa-location-dot"></i>
+                <h3>Bares Parceiros</h3>
+                <p>Encontre os melhores estabelecimentos com mesas profissionais e ambiente de primeira.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-users-rays"></i>
+                <h3>Mesas Abertas</h3>
+                <p>Entre em partidas que precisam de jogadores ou crie a sua própria mesa personalizada.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-medal"></i>
+                <h3>Ranking Local</h3>
+                <p>Mostre sua habilidade, suba no ranking da sua cidade e ganhe destaque na comunidade.</p>
+            </div>
+        </section>
+
+        <section class="container cta-section">
+            <div class="cta-banner">
+                <h2 class="cta-title">É dono de um bar?</h2>
+                <p class="cta-desc">Aumente o movimento do seu estabelecimento gerenciando suas mesas de forma digital.</p>
+                <a href="/register.html?role=BAR" class="btn btn-primary">Cadastrar meu Bar</a>
+            </div>
+        </section>
+    </main>
+
+    <script type="module" src="/src/scripts/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinuca Match - Detalhes da Mesa</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="/index.html" class="logo">
+                <i class="fas fa-circle-nodes"></i>
+                SinucaMatch
+            </a>
+            <ul class="nav-links">
+                <li><a href="/index.html">Início</a></li>
+                <li class="auth-only"><a href="/dashboard.html" class="active">Mesas</a></li>
+                <li class="bar-only"><a href="/new-table.html">Criar Mesa</a></li>
+                <li class="auth-only"><a href="/profile.html">Perfil</a></li>
+                <li class="guest-only"><a href="/login.html">Entrar</a></li>
+                <li class="guest-only"><a href="/register.html" class="btn btn-primary btn-sm">Começar Agora</a></li>
+                <li class="auth-only"><button id="nav-logout-btn" class="btn btn-outline btn-sm nav-logout-btn">Sair</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <!-- <div class="mobile-nav">
+        <a href="/index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="/dashboard.html" class="mobile-nav-item auth-only active">
+            <i class="fas fa-table-cells"></i>
+            <span>Mesas</span>
+        </a>
+        <a href="/profile.html" class="mobile-nav-item auth-only">
+            <i class="fas fa-user-circle"></i>
+            <span>Perfil</span>
+        </a>
+        <a href="/new-table.html" class="mobile-nav-item bar-only">
+            <i class="fas fa-plus-circle"></i>
+            <span>Nova Mesa</span>
+        </a>
+        <a href="/login.html" class="mobile-nav-item guest-only">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Entrar</span>
+        </a>
+    </div> -->
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Loading Container -->
+        <div id="details-loading" class="loading-container-large">
+            <i class="fas fa-circle-notch fa-spin spinner-icon"></i>
+            <p class="loading-text">Buscando detalhes da mesa...</p>
+        </div>
+
+        <!-- Not Found Container -->
+        <div id="details-not-found" class="not-found-container" style="display: none;">
+            <div class="not-found-icon-wrapper">
+                <i class="fas fa-circle-exclamation not-found-icon"></i>
+            </div>
+            <h2 class="not-found-title">Mesa não encontrada</h2>
+            <p class="not-found-desc">O link pode estar quebrado ou a mesa foi removida pelo bar.</p>
+            <a href="/dashboard.html" class="btn btn-primary">Voltar para Mesas</a>
+        </div>
+
+        <!-- Details Grid -->
+        <div id="details-grid" class="table-details-grid" style="display: none;">
+            <div class="details-main">
+                <div class="details-card">
+                    <header class="details-header">
+                        <div>
+                            <h1 class="details-title" id="table-name">--</h1>
+                            <span class="badge details-badge" id="table-status">--</span>
+                        </div>
+                    </header>
+                    <p class="details-desc" id="table-desc">--</p>
+                    
+                    <div class="details-info-list">
+                        <div class="info-item">
+                            <i class="far fa-calendar info-icon"></i> <span id="table-date">--</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="far fa-clock info-icon"></i> <span id="table-time">--</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-map-marker-alt info-icon"></i> 
+                            <span id="table-address">--</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-signal info-icon"></i> <span id="table-level">--</span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-tag info-icon"></i> <span id="table-price">--</span>
+                        </div>
+                    </div>
+
+                    <!-- Ações de Reserva (Apenas para Jogadores) -->
+                    <div class="details-actions user-only" id="actions-container" style="display: none;">
+                        <button class="btn btn-primary btn-block btn-lg" id="reserve-btn" style="display: none;">
+                            <i class="fas fa-check"></i> Reservar Lugar Agora
+                        </button>
+                        <button class="btn btn-outline btn-block btn-lg btn-danger-outline" id="cancel-btn" style="display: none;">
+                            <i class="fas fa-xmark"></i> Cancelar Minha Reserva
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Participantes Sidebar -->
+            <div class="details-side">
+                <div class="side-card">
+                    <h3 class="side-card-title">
+                        <span>Participantes</span>
+                        <span class="side-card-badge" id="participant-count">0/0</span>
+                    </h3>
+                    <ul class="participants-list" id="participants-list-container">
+                        <!-- Lista de participantes preenchida via JS -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module" src="/src/scripts/table-details.js"></script>
+</body>
+</html>

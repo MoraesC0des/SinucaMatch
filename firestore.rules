@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow read: if isSignedIn();
+      allow write: if isOwner(userId);
+    }
+
+    // Bars Collection
+    match /bars/{barId} {
+      allow read: if true; // Allow anyone to see bar info
+      allow write: if isOwner(barId);
+    }
+
+    // Tables Collection
+    match /tables/{tableId} {
+      allow read: if true; // Allow anyone to see tables
+      allow create: if isSignedIn(); 
+      allow update, delete: if isSignedIn() && isOwner(resource.data.barId);
+    }
+
+    // Reservations Collection
+    match /reservations/{resId} {
+      allow read: if true; // Allow anyone to see participants
+      allow create: if isSignedIn();
+      allow delete: if isSignedIn() && (isOwner(resource.data.userId) || isOwner(resource.data.barId));
+    }
+  }
+}

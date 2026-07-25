@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinuca Match - Acessar Conta</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="/index.html" class="logo">
+                <i class="fas fa-circle-nodes"></i>
+                SinucaMatch
+            </a>
+            <ul class="nav-links">
+                <li><a href="/index.html">Início</a></li>
+                <li class="auth-only"><a href="/dashboard.html">Mesas</a></li>
+                <li class="bar-only"><a href="/new-table.html">Criar Mesa</a></li>
+                <li class="auth-only"><a href="/profile.html">Perfil</a></li>
+                <li class="guest-only"><a href="/login.html" class="active">Entrar</a></li>
+                <li class="guest-only"><a href="/register.html" class="btn btn-primary btn-sm">Começar Agora</a></li>
+                <li class="auth-only"><button id="nav-logout-btn" class="btn btn-outline btn-sm nav-logout-btn">Sair</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <!-- <div class="mobile-nav">
+        <a href="/index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="/dashboard.html" class="mobile-nav-item auth-only">
+            <i class="fas fa-table-cells"></i>
+            <span>Mesas</span>
+        </a>
+        <a href="/profile.html" class="mobile-nav-item auth-only">
+            <i class="fas fa-user-circle"></i>
+            <span>Perfil</span>
+        </a>
+        <a href="/new-table.html" class="mobile-nav-item bar-only">
+            <i class="fas fa-plus-circle"></i>
+            <span>Nova Mesa</span>
+        </a>
+        <a href="/login.html" class="mobile-nav-item guest-only active">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Entrar</span>
+        </a>
+    </div> -->
+
+    <!-- Login Container -->
+    <div class="auth-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <a href="/index.html" class="logo auth-logo">
+                    <i class="fas fa-circle-nodes"></i>
+                    SinucaMatch
+                </a>
+                <p class="auth-subtitle">Sua próxima partida começa aqui.</p>
+            </div>
+
+            <h2 class="auth-title">Acessar Conta</h2>
+            
+            <form id="login-form">
+                <div class="form-group">
+                    <label><i class="fas fa-envelope"></i> E-mail</label>
+                    <input type="email" id="email" required placeholder="seu@email.com">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-lock"></i> Senha</label>
+                    <input type="password" id="password" required placeholder="Sua senha secreta">
+                </div>
+                
+                <div id="error-container" class="auth-error" style="display: none;">
+                    <i class="fas fa-circle-exclamation"></i> <span id="error-message"></span>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn btn-primary btn-block btn-lg">
+                    Entrar na Partida
+                </button>
+            </form>
+            
+            <p class="auth-footer">
+                Ainda não faz parte da comunidade? <br>
+                <a href="/register.html" class="auth-footer-link">Cadastre-se grátis</a>
+            </p>
+        </div>
+    </div>
+
+    <script type="module" src="/src/scripts/login.js"></script>
+</body>
+</html>

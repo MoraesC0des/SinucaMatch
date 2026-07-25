@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinuca Match - Nova Mesa</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <a href="/index.html" class="logo">
+                <i class="fas fa-circle-nodes"></i>
+                SinucaMatch
+            </a>
+            <ul class="nav-links">
+                <li><a href="/index.html">Início</a></li>
+                <li class="auth-only"><a href="/dashboard.html">Mesas</a></li>
+                <li class="bar-only"><a href="/new-table.html" class="active">Criar Mesa</a></li>
+                <li class="auth-only"><a href="/profile.html">Perfil</a></li>
+                <li class="guest-only"><a href="/login.html">Entrar</a></li>
+                <li class="guest-only"><a href="/register.html" class="btn btn-primary btn-sm">Começar Agora</a></li>
+                <li class="auth-only"><button id="nav-logout-btn" class="btn btn-outline btn-sm nav-logout-btn">Sair</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div class="mobile-nav">
+        <a href="/index.html" class="mobile-nav-item">
+            <i class="fas fa-home"></i>
+            <span>Início</span>
+        </a>
+        <a href="/dashboard.html" class="mobile-nav-item auth-only">
+            <i class="fas fa-table-cells"></i>
+            <span>Mesas</span>
+        </a>
+        <a href="/profile.html" class="mobile-nav-item auth-only">
+            <i class="fas fa-user-circle"></i>
+            <span>Perfil</span>
+        </a>
+        <a href="/new-table.html" class="mobile-nav-item bar-only active">
+            <i class="fas fa-plus-circle"></i>
+            <span>Nova Mesa</span>
+        </a>
+        <a href="/login.html" class="mobile-nav-item guest-only">
+            <i class="fas fa-sign-in-alt"></i>
+            <span>Entrar</span>
+        </a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="form-card">
+            <h2>Criar Nova Mesa</h2>
+            <form id="new-table-form">
+                <div class="form-group">
+                    <label>Nome da Mesa</label>
+                    <input type="text" id="name" required placeholder="Ex: Torneio de Sexta">
+                </div>
+                <div class="form-group">
+                    <label>Descrição</label>
+                    <textarea id="description" required placeholder="Detalhes sobre o jogo..."></textarea>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group form-group-flex-3-relative">
+                        <label>Endereço da Mesa (Rua/Avenida)</label>
+                        <input type="text" id="address" required placeholder="Digite o nome da rua..." autocomplete="off">
+                        <div id="street-results" class="autocomplete-results">
+                            <!-- Resultados do Nominatim aparecerão aqui via JS -->
+                        </div>
+                    </div>
+                    <div class="form-group form-group-flex-1">
+                        <label>Número</label>
+                        <input type="text" id="addressNumber" required placeholder="123">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Data</label>
+                        <input type="date" id="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Horário</label>
+                        <input type="time" id="time" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Máximo de Participantes</label>
+                        <input type="number" id="maxParticipants" min="2" value="4" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nível Sugerido</label>
+                        <select id="level">
+                            <option value="Todos">Todos</option>
+                            <option value="Iniciante">Iniciante</option>
+                            <option value="Intermediário">Intermediário</option>
+                            <option value="Avançado">Avançado</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Valor (opcional)</label>
+                    <input type="number" id="price" placeholder="Deixe vazio se for gratuita">
+                </div>
+                
+                <p id="error-message" class="error-msg" style="display: none;"></p>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="history.back()">Cancelar</button>
+                    <button type="submit" id="submit-btn" class="btn btn-primary">Criar Mesa</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <script type="module" src="/src/scripts/new-table.js"></script>
+</body>
+</html>
